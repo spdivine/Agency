@@ -1,0 +1,456 @@
+import React, { useState } from 'react';
+import { Calendar, FileText, MessageSquare, DollarSign, Clock, CheckCircle, Phone, Mail } from 'lucide-react';
+
+export default function PoolServiceWebsite() {
+  const [formData, setFormData] = useState({
+    name: '',
+    company: '',
+    email: '',
+    phone: '',
+    techs: ''
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // In production, send to your email/CRM
+    console.log('Form submitted:', formData);
+    setSubmitted(true);
+    setTimeout(() => setSubmitted(false), 3000);
+  };
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Navigation */}
+      <nav className="bg-white shadow-sm fixed w-full z-50">
+        <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+          <div className="text-2xl font-bold text-blue-600">PoolTech AI</div>
+          <a href="#contact" className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+            Book Free Demo
+          </a>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="pt-32 pb-20 px-4 bg-gradient-to-br from-blue-50 to-white">
+        <div className="max-w-6xl mx-auto text-center">
+          <h1 className="text-5xl font-bold text-gray-900 mb-6">
+            Stop Drowning in Paperwork.<br/>
+            <span className="text-blue-600">Automate Your Pool Service Business.</span>
+          </h1>
+          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+            AI-powered automation that handles dispatch, service logs, customer messaging, and billing—so you can focus on cleaning pools, not chasing paperwork.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#contact" className="bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition">
+              Book Your Free Demo
+            </a>
+            <a href="#services" className="bg-white text-blue-600 border-2 border-blue-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-50 transition">
+              See How It Works
+            </a>
+          </div>
+          <div className="mt-12 grid grid-cols-3 gap-8 max-w-2xl mx-auto text-center">
+            <div>
+              <div className="text-3xl font-bold text-blue-600">5hrs</div>
+              <div className="text-gray-600">Saved Per Week</div>
+            </div>
+            <div>
+              <div className="text-3xl font-bold text-blue-600">87%</div>
+              <div className="text-gray-600">Fewer Missed Appts</div>
+            </div>
+            <div>
+              <div className="text-3xl font-bold text-blue-600">2x</div>
+              <div className="text-gray-600">Faster Billing</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section id="services" className="py-20 px-4 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-4xl font-bold text-center mb-4">AI Solutions Built for Pool Pros</h2>
+          <p className="text-center text-gray-600 mb-16 text-lg">
+            Every feature designed to eliminate the busywork that steals your time
+          </p>
+          
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-blue-50 p-8 rounded-xl">
+              <Calendar className="w-12 h-12 text-blue-600 mb-4" />
+              <h3 className="text-2xl font-bold mb-3">Smart Dispatch & Scheduling</h3>
+              <p className="text-gray-700 mb-4">
+                Automatically route techs based on location, availability, and pool type. Sends SMS reminders 24hrs before service—no more "I forgot" calls.
+              </p>
+              <ul className="space-y-2">
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-blue-600 mr-2 mt-0.5" />
+                  <span>Optimize routes to save gas & time</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-blue-600 mr-2 mt-0.5" />
+                  <span>Auto-reschedule missed appointments</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="bg-green-50 p-8 rounded-xl">
+              <FileText className="w-12 h-12 text-green-600 mb-4" />
+              <h3 className="text-2xl font-bold mb-3">Instant Service Logs</h3>
+              <p className="text-gray-700 mb-4">
+                Tech texts "pH 7.2, Chlorine 2ppm"—AI generates a branded PDF report and emails it to the customer instantly. No more handwritten notes.
+              </p>
+              <ul className="space-y-2">
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-2 mt-0.5" />
+                  <span>Photo uploads included in reports</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-2 mt-0.5" />
+                  <span>Chemical recommendations auto-generated</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="bg-purple-50 p-8 rounded-xl">
+              <MessageSquare className="w-12 h-12 text-purple-600 mb-4" />
+              <h3 className="text-2xl font-bold mb-3">Customer Messaging Hub</h3>
+              <p className="text-gray-700 mb-4">
+                AI handles common questions ("When's my next service?", "Can you come Thursday?"). You only see the messages that need a human touch.
+              </p>
+              <ul className="space-y-2">
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-purple-600 mr-2 mt-0.5" />
+                  <span>Responds in under 60 seconds</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-purple-600 mr-2 mt-0.5" />
+                  <span>Escalates complex issues to you</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="bg-orange-50 p-8 rounded-xl">
+              <DollarSign className="w-12 h-12 text-orange-600 mb-4" />
+              <h3 className="text-2xl font-bold mb-3">Automated Billing</h3>
+              <p className="text-gray-700 mb-4">
+                Invoices sent automatically after each service. Syncs with QuickBooks. Customers pay via text link. Get paid faster, no more chasing invoices.
+              </p>
+              <ul className="space-y-2">
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-orange-600 mr-2 mt-0.5" />
+                  <span>Recurring billing on autopilot</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-orange-600 mr-2 mt-0.5" />
+                  <span>Late payment reminders automated</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="py-20 px-4 bg-gray-50">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-4xl font-bold text-center mb-6">Built for Pool Service Pros, By Tech Experts</h2>
+          <div className="bg-white p-8 rounded-xl shadow-lg">
+            <p className="text-lg text-gray-700 mb-6">
+              We work exclusively with <strong>pool service companies</strong>—from solo operators to teams with 10+ techs. Whether you're servicing 50 pools or 500, you face the same problems:
+            </p>
+            <div className="grid md:grid-cols-2 gap-6 mb-6">
+              <div className="flex items-start">
+                <Clock className="w-6 h-6 text-red-500 mr-3 mt-1 flex-shrink-0" />
+                <div>
+                  <h4 className="font-bold mb-1">Scheduling Chaos</h4>
+                  <p className="text-gray-600">Juggling phone calls, texts, and paper routes wastes hours every week.</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <FileText className="w-6 h-6 text-red-500 mr-3 mt-1 flex-shrink-0" />
+                <div>
+                  <h4 className="font-bold mb-1">Paperwork Nightmare</h4>
+                  <p className="text-gray-600">Handwritten logs get lost, customers call asking "What were my readings?"</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <MessageSquare className="w-6 h-6 text-red-500 mr-3 mt-1 flex-shrink-0" />
+                <div>
+                  <h4 className="font-bold mb-1">Customer Text Overload</h4>
+                  <p className="text-gray-600">Techs spend more time answering texts than servicing pools.</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <DollarSign className="w-6 h-6 text-red-500 mr-3 mt-1 flex-shrink-0" />
+                <div>
+                  <h4 className="font-bold mb-1">Slow Payments</h4>
+                  <p className="text-gray-600">Invoices delayed, customers forget to pay, cash flow suffers.</p>
+                </div>
+              </div>
+            </div>
+            <p className="text-lg text-gray-700 font-semibold text-center border-t pt-6">
+              Our AI handles the busywork so you can grow your business, not just manage it.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Section */}
+      <section id="pricing" className="py-20 px-4 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-4xl font-bold text-center mb-4">Simple, Transparent Pricing</h2>
+          <p className="text-center text-gray-600 mb-16 text-lg">
+            Pay as you grow. No long-term contracts. Cancel anytime.
+          </p>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="border-2 border-gray-200 rounded-xl p-8 hover:shadow-xl transition">
+              <h3 className="text-2xl font-bold mb-2">Starter</h3>
+              <p className="text-gray-600 mb-6">For solo operators & small teams</p>
+              <div className="text-4xl font-bold mb-6">$297<span className="text-lg text-gray-600">/mo</span></div>
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span>Up to 100 service stops/month</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span>Automated service logs</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span>SMS reminders (500/mo)</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span>Basic billing automation</span>
+                </li>
+              </ul>
+              <div className="text-sm text-gray-600 mb-4">+ $500 one-time setup</div>
+            </div>
+
+            <div className="border-4 border-blue-600 rounded-xl p-8 relative hover:shadow-xl transition bg-blue-50">
+              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                MOST POPULAR
+              </div>
+              <h3 className="text-2xl font-bold mb-2">Professional</h3>
+              <p className="text-gray-600 mb-6">For growing pool service companies</p>
+              <div className="text-4xl font-bold mb-6">$597<span className="text-lg text-gray-600">/mo</span></div>
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span>Up to 300 service stops/month</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span>Everything in Starter</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span>AI customer messaging hub</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span>QuickBooks integration</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span>Priority support</span>
+                </li>
+              </ul>
+              <div className="text-sm text-gray-600 mb-4">+ $1,000 one-time setup</div>
+            </div>
+
+            <div className="border-2 border-gray-200 rounded-xl p-8 hover:shadow-xl transition">
+              <h3 className="text-2xl font-bold mb-2">Enterprise</h3>
+              <p className="text-gray-600 mb-6">For established operations</p>
+              <div className="text-4xl font-bold mb-6">$997<span className="text-lg text-gray-600">/mo</span></div>
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span>Unlimited service stops</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span>Everything in Professional</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span>Custom integrations</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span>Advanced analytics dashboard</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span>Dedicated account manager</span>
+                </li>
+              </ul>
+              <div className="text-sm text-gray-600 mb-4">+ $1,500 one-time setup</div>
+            </div>
+          </div>
+
+          <div className="mt-12 text-center">
+            <h3 className="text-2xl font-bold mb-4">Popular Add-Ons</h3>
+            <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h4 className="font-bold mb-2">Extra SMS Bundle</h4>
+                <p className="text-gray-600 mb-2">+1,000 messages</p>
+                <div className="text-2xl font-bold text-blue-600">$49/mo</div>
+              </div>
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h4 className="font-bold mb-2">Photo Storage</h4>
+                <p className="text-gray-600 mb-2">100GB cloud storage</p>
+                <div className="text-2xl font-bold text-blue-600">$29/mo</div>
+              </div>
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h4 className="font-bold mb-2">Custom Branding</h4>
+                <p className="text-gray-600 mb-2">White-label reports</p>
+                <div className="text-2xl font-bold text-blue-600">$99/mo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Form */}
+      <section id="contact" className="py-20 px-4 bg-blue-600 text-white">
+        <div className="max-w-2xl mx-auto">
+          <h2 className="text-4xl font-bold text-center mb-4">Ready to Automate Your Pool Business?</h2>
+          <p className="text-center text-blue-100 mb-12 text-lg">
+            Book a free 30-minute demo. We'll show you exactly how this works for your company.
+          </p>
+          
+          {submitted ? (
+            <div className="bg-green-500 text-white p-6 rounded-lg text-center text-xl font-semibold">
+              ✓ Thanks! We'll contact you within 24 hours.
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="bg-white text-gray-900 p-8 rounded-xl shadow-xl">
+              <div className="grid md:grid-cols-2 gap-4 mb-4">
+                <div>
+                  <label className="block font-semibold mb-2">Your Name *</label>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none"
+                    placeholder="John Smith"
+                  />
+                </div>
+                <div>
+                  <label className="block font-semibold mb-2">Company Name *</label>
+                  <input
+                    type="text"
+                    name="company"
+                    required
+                    value={formData.company}
+                    onChange={handleChange}
+                    className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none"
+                    placeholder="ABC Pool Service"
+                  />
+                </div>
+              </div>
+              
+              <div className="grid md:grid-cols-2 gap-4 mb-4">
+                <div>
+                  <label className="block font-semibold mb-2">Email *</label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none"
+                    placeholder="john@abcpools.com"
+                  />
+                </div>
+                <div>
+                  <label className="block font-semibold mb-2">Phone *</label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    required
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none"
+                    placeholder="(555) 123-4567"
+                  />
+                </div>
+              </div>
+
+              <div className="mb-6">
+                <label className="block font-semibold mb-2">How many techs do you have?</label>
+                <select
+                  name="techs"
+                  value={formData.techs}
+                  onChange={handleChange}
+                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none"
+                >
+                  <option value="">Select...</option>
+                  <option value="solo">Just me (solo operator)</option>
+                  <option value="2-5">2-5 techs</option>
+                  <option value="6-10">6-10 techs</option>
+                  <option value="10+">10+ techs</option>
+                </select>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-blue-600 text-white py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition"
+              >
+                Book My Free Demo
+              </button>
+              <p className="text-center text-gray-600 text-sm mt-4">
+                No credit card required. 30-minute call, zero pressure.
+              </p>
+            </form>
+          )}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12 px-4">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+          <div>
+            <div className="text-2xl font-bold mb-4">PoolTech AI</div>
+            <p className="text-gray-400">
+              AI automation built exclusively for pool service companies.
+            </p>
+          </div>
+          <div>
+            <h4 className="font-bold mb-4">Contact</h4>
+            <div className="space-y-2 text-gray-400">
+              <div className="flex items-center">
+                <Phone className="w-4 h-4 mr-2" />
+                <span>(555) 123-4567</span>
+              </div>
+              <div className="flex items-center">
+                <Mail className="w-4 h-4 mr-2" />
+                <span>hello@pooltechai.com</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h4 className="font-bold mb-4">Quick Links</h4>
+            <div className="space-y-2">
+              <a href="#services" className="block text-gray-400 hover:text-white transition">Services</a>
+              <a href="#pricing" className="block text-gray-400 hover:text-white transition">Pricing</a>
+              <a href="#contact" className="block text-gray-400 hover:text-white transition">Contact</a>
+            </div>
+          </div>
+        </div>
+        <div className="max-w-6xl mx-auto mt-8 pt-8 border-t border-gray-800 text-center text-gray-400">
+          <p>&copy; 2025 PoolTech AI. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
